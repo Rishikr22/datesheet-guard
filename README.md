@@ -4,7 +4,7 @@ A free, independent Chrome extension for Delhi University undergraduate students
 
 **Pilot session** — December 2026 and January 2027 · NEP-UGCF 2022 · Desktop Chrome 120 or later
 
-[Download the extension ZIP](https://github.com/Rishikr22/datesheet-guard/raw/refs/heads/main/download/datesheet-guard.zip) · [DU datesheet portal](https://misc.exam.du.ac.in/datesheetnd26/) · [Report an issue](https://github.com/Rishikr22/datesheet-guard/issues)
+[Live demo and installation guide](https://datesheet-guard.vercel.app/) · [Download the extension ZIP](https://github.com/Rishikr22/datesheet-guard/raw/refs/heads/main/download/datesheet-guard.zip) · [DU datesheet portal](https://misc.exam.du.ac.in/datesheetnd26/) · [Report an issue](https://github.com/Rishikr22/datesheet-guard/issues)
 
 ## Install
 
