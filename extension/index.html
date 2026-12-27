@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DateSheet Guard • Delhi University</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><img width="32" height="32" src="icons/48.png" alt=""><b>DateSheet Guard</b><button class="link" id="expand">Open in tab ↗</button></header>
+<main>
+<div class="eyebrow">DELHI UNIVERSITY &nbsp; / &nbsp; UG · NEP 2022</div>
+<section id="dashboard" hidden>
+<div class="line"><h1>My exams</h1><button id="edit">Edit papers</button></div>
+<p id="profile"></p>
+<div class="line bar"><button id="refresh" class="primary">Check now</button><span id="status" role="status"></span></div>
+<div id="warnings" aria-live="polite"></div>
+<div id="results"></div>
+<details id="sourceBox"><summary>Documents checked</summary><div id="sources"></div></details>
+<details><summary>Compare a saved PDF</summary>
+<p>Check a downloaded copy against the last online results. The file stays on this device.</p>
+<label class="upload">Choose a PDF<input type="file" id="localFile" accept=".pdf,application/pdf"></label>
+<div id="comparison" role="status"></div></details>
+<button id="reset" class="link">Clear local data</button>
+</section>
+<form id="setup" hidden>
+<h1>Track your papers</h1>
+<p>December 2026 – January 2027. Use the paper codes and original dates on your admit card.</p>
+<div class="fields">
+<label class="wide">Programme<select id="course" required><option value="">Select programme</option></select></label>
+<label>Current semester<select id="sem"><option>1</option><option>3</option><option>5</option><option>7</option></select></label>
+<label>Study mode<select id="mode"><option>Regular</option><option>SOL</option><option>NCWEB</option></select></label>
+</div>
+<details><summary>Additional papers · GE, SEC, VAC and more</summary><div id="extras"></div></details>
+<div id="papers"></div>
+<button id="add" class="link" type="button">+ Add another paper</button>
+<label class="tick"><input id="auto" type="checkbox" checked>Check every 6 hours and notify me of updates</label>
+<div class="line"><button type="submit" class="primary">Save &amp; check DU</button><button type="button" id="cancel" hidden>Cancel</button></div>
+<p class="hint">Details stay in Chrome. Only public DU documents are requested. Automatic checks resume when Chrome is running.</p>
+</form>
+<footer>Independent student tool · Verify all dates with the <a href="https://misc.exam.du.ac.in/datesheetnd26/" target="_blank" rel="noreferrer">official DU datesheet ↗</a> before acting.</footer>
+</main>
+<template id="paperTemplate">
+<fieldset><div class="line"><strong class="number"></strong><button type="button" class="remove link">Remove</button></div>
+<div class="fields">
+<label>Paper code<input name="code" inputmode="numeric" required pattern="[0-9]{8,12}" maxlength="12" placeholder="8–12 digits" title="Enter an 8 to 12 digit paper code"></label>
+<label>Label (optional)<input name="name" maxlength="55" placeholder="e.g. Economics"></label>
+<label>Original date<input name="date" type="date" min="2026-11-01" max="2027-02-28"></label>
+<label>Time (IST)<input name="time" type="time"></label>
+<label class="wide">Exam status<select name="status"><option value="regular">Current semester paper</option><option value="clash">Sem I repeat clashing with Sem VII</option><option value="unknown">Other repeat / unsure</option></select></label>
+</div></fieldset>
+</template>
+</body></html>
