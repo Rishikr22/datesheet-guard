@@ -12,12 +12,6 @@ Open [My exams](https://datesheet-guard.vercel.app/app) in a mobile browser. Cho
 
 The offline timetable is a snapshot from 27 December 2026. The catalogue in mobile/catalog.json records the official PDF locations and file fingerprints. The compressed data file stores the extracted exam slots, with uncertain rows marked for review. The API checks the index and document fingerprints, with up to 30 minutes of shared caching. Changes to the index, unreadable revisions and network failures require manual review. Refer to DU before acting.
 
-## Source Review
-
-[Compare a paper](https://datesheet-guard.vercel.app/similarity) or [open an example PDF](https://datesheet-guard.vercel.app/sample-report.pdf). Upload or paste your own text and one or more sources. Files are read in the browser. An optional search sends only selected preview phrases directly to English Wikipedia and Europe PMC. The report counts matching consecutive words once across all sources. It supports quotation and reference filters, source highlighting, printing and PDF export.
-
-The comparison covers only the documents listed in the report. It cannot check private student repositories or the entire web. It provides an independent similarity report, not an official Turnitin result or a plagiarism verdict. See the vendor folder of the web build for PDF.js, JSZip and pdf-lib license files.
-
 ## Install the desktop extension
 
 1. Download the **extension ZIP** above. Extract it into a folder you plan to keep.
@@ -56,12 +50,14 @@ Use Node.js 24 and npm.
     npm test
     npm run build
 
-Load the generated build/extension directory in Chrome. The dist directory contains the web apps and download site and a freshly packaged extension. Vercel uses the root configuration and runs the tests before building. Copy the generated ZIP to download/datesheet-guard.zip when publishing a new version.
+Load the generated build/extension directory in Chrome. The dist directory contains the mobile checker, download site and a freshly packaged extension. Vercel uses the root configuration and runs the tests before building. Copy the generated ZIP to download/datesheet-guard.zip when publishing a new version.
 
 | Directory | Purpose |
 | --- | --- |
 | extension | Manifest V3, popup, background jobs, document reader and matching logic |
-| web | Web apps, public-source discovery, similarity scoring and PDF reports |\n| api | Fixed DU document verification endpoint |\n| mobile | Timetable data and official document catalogue |
+| web | Mobile exam checker, offline support and extension download site |
+| api | Fixed DU document verification endpoint |
+| mobile | Timetable data and official document catalogue |
 | scripts | Build and package the local PDF.js dependency |
 | tests | Matching, calendar and ambiguity regression tests |
 | download | Installable release |

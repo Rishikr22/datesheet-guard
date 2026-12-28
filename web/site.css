@@ -62,5 +62,5 @@ footer{border-top:1px solid var(--rule);padding:26px 0 38px;gap:16px;flex-wrap:w
 .buttons .install{font-size:13px}
 .buttons{gap:14px}
 .buttons .mobile span{font-size:20px;line-height:1}
-@media(max-width:800px){nav .sim{display:inline!important;color:var(--blue);font-size:13px}nav .github,.buttons .desktop{display:none}.buttons{gap:16px}.brand{white-space:nowrap}.buttons .mobile{font-size:16px;padding:16px}.steps.phone{margin-bottom:45px}}
-@media(max-width:385px){.brand{font-size:16px;gap:5px}.brand img{width:26px;height:26px}nav .sim{font-size:12px}.buttons{gap:12px}.buttons .mobile{font-size:15px;padding:13px}}
+@media(max-width:800px){nav .exam{display:inline!important;color:var(--blue);font-size:13px}nav .github,.buttons .desktop{display:none}.buttons{gap:16px}.brand{white-space:nowrap}.buttons .mobile{font-size:16px;padding:16px}.steps.phone{margin-bottom:45px}}
+@media(max-width:385px){.brand{font-size:16px;gap:5px}.brand img{width:26px;height:26px}nav .exam{font-size:12px}.buttons{gap:12px}.buttons .mobile{font-size:15px;padding:13px}}

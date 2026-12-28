@@ -1,4 +1,4 @@
-const version='datesheet-mobile-1'
+const version='datesheet-mobile-2'
 const shell=['/app','/phone.js','/phone.css','/common.css','/app.webmanifest','/schedule.json','/rules.js','/scan.js','/mark.svg','/icon-180.png','/icon-192.png','/icon-512.png','/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
