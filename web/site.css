@@ -56,3 +56,11 @@ footer{border-top:1px solid var(--rule);padding:26px 0 38px;gap:16px;flex-wrap:w
 @media(max-width:980px){.desk{padding:56px 6% 43px}.buttons{gap:16px}.button{font-size:14px;padding:14px 15px}.install{font-size:14px}.sheet{padding:29px 6% 19px}.answer{gap:10px;padding:12px}}
 @media(max-width:800px){header,footer,main{width:min(90%,600px)}header{min-height:72px}.brand{font-size:18px;gap:7px}.brand img{width:31px;height:31px}nav a:not(.github){display:none}.github{font-size:13px;padding:7px 11px}#intro,.steps,#faq{grid-template-columns:1fr;gap:30px}#intro{padding:44px 0 46px;gap:39px}h1{font-size:clamp(43px,11.4vw,65px);margin:17px 0}.buttons{margin:24px 0 12px}.desk{padding:47px 7% 37px}.subject{font-size:20px}.copy p{font-size:17px}.steps{gap:26px}#install,#faq{padding:42px 0}#faq h2{margin-bottom:0}footer{flex-direction:column;align-items:flex-start;gap:9px}}
 @media(max-width:420px){.buttons{gap:15px}.install{font-size:13px}.sheet{padding:28px 14px 16px}.desk{padding:38px 5.6% 28px;border-radius:19px}.cal{width:42px}.answer{padding:10px;gap:9px}.sheethead{font-size:10px}.subject{font-size:18px}.kicker{font-size:11px}.button{font-size:14px;padding:14px 12px;gap:7px}.buttons{row-gap:14px}small{font-size:11.5px}#date{font-size:15px}}
+
+.steps.phone{margin-bottom:56px}
+.buttons .desktop{background:white;color:var(--ink);box-shadow:none;border:1px solid #c4cad7;padding:13px;font-size:14px}
+.buttons .install{font-size:13px}
+.buttons{gap:14px}
+.buttons .mobile span{font-size:20px;line-height:1}
+@media(max-width:800px){nav .sim{display:inline!important;color:var(--blue);font-size:13px}nav .github,.buttons .desktop{display:none}.buttons{gap:16px}.brand{white-space:nowrap}.buttons .mobile{font-size:16px;padding:16px}.steps.phone{margin-bottom:45px}}
+@media(max-width:385px){.brand{font-size:16px;gap:5px}.brand img{width:26px;height:26px}nav .sim{font-size:12px}.buttons{gap:12px}.buttons .mobile{font-size:15px;padding:13px}}

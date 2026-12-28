@@ -21,3 +21,17 @@ for (const file of (await readdir(out,{recursive:true,withFileTypes:true})).filt
 }
 await writeFile('dist/datesheet-guard.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE',compressionOptions:{level:9}}))
 console.log('Load build/extension in Chrome or use dist/datesheet-guard.zip')
+
+// Phone clients share the extension's parser and rule set, without Chrome APIs.
+const {gunzipSync}=await import('node:zlib')
+const catalog=JSON.parse(await readFile('mobile/catalog.json','utf8'))
+const rows=JSON.parse(gunzipSync(await readFile('mobile/rows.json.gz')))
+if(rows.length!==catalog.length)throw Error('Incomplete DU snapshot')
+await writeFile('dist/schedule.json',JSON.stringify({asOf:'2026-12-27',catalog,rows}))
+for(const f of ['rules.js','scan.js'])await copyFile(out+'/'+f,'dist/'+f)
+await cp(out+'/vendor','dist/vendor',{recursive:true})
+const lib=dirname(require.resolve('pdf-lib/package.json'))
+await copyFile(join(lib,'dist/pdf-lib.min.js'),'dist/vendor/pdf-lib.js')
+await copyFile(join(lib,'LICENSE.md'),'dist/vendor/PDF-LIB-LICENSE.md')
+await copyFile(require.resolve('jszip/dist/jszip.min.js'),'dist/vendor/jszip.js')
+await copyFile(join(dirname(require.resolve('jszip/package.json')),'LICENSE.markdown'),'dist/vendor/JSZIP-LICENSE.md')

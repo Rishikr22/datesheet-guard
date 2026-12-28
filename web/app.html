@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fc"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DateSheet">
+<link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/app.webmanifest">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/common.css"><link rel="stylesheet" href="/phone.css">
+<title>My exams · DateSheet Guard</title><script type="module" src="/phone.js"></script></head>
+<body>
+<header><div class="bar"><a class="brand" href="/"><img src="/mark.svg" alt="">DateSheet Guard</a><nav><a href="/similarity">Similarity check ↗</a></nav></div></header>
+<main>
+<div class="between"><div class="eyebrow">Delhi University · UG · NEP</div><button type="button" class="plain" id="install">Install app</button></div>
+<details id="help" class="tip" hidden><summary>Add to your home screen</summary>
+<p><b>iPhone</b> — Open this page in Safari. Tap Share, choose Add to Home Screen, then Add. If asked, turn on Open as Web App.</p>
+<p><b>Android</b> — In Chrome, open the ⋮ menu and choose Install app or Add to Home screen.</p>
+<p>Open the app after installation to enable offline access. Saved papers may be separate from your browser.</p></details>
+<h1>My exams</h1>
+<p class="intro">December 2026 – January 2027 · All times in IST</p>
+<p id="message" class="warn" role="alert"></p>
+<div id="loading" class="tip" role="status">Opening the DU timetable…</div>
+<form id="setup" class="stack" hidden>
+<section class="panel stack">
+<h2>What are you studying?</h2>
+<label>Programme<select id="course" required><option value="">Choose your programme</option></select></label>
+<div class="grid">
+<label>Semester<select id="sem"><option>1</option><option>3</option><option>5</option><option>7</option></select></label>
+<label>Study mode<select id="mode"><option>Regular</option><option>SOL</option><option>NCWEB</option></select></label>
+</div>
+<details><summary>Electives and skill courses</summary><div id="extras" class="stack"></div></details>
+</section>
+<div id="papers" class="stack"></div>
+<div class="between"><button id="add" type="button" class="plain">＋ Add paper</button><button type="button" class="plain" id="cancel" hidden>Cancel edits</button></div>
+<button class="primary big" id="save" type="submit">Save &amp; check my exams →</button>
+<p class="fine">Your codes and dates stay on this device. The app requests public timetable files by document number. Check your official admit card before making plans.</p>
+</form>
+<section id="result" class="stack" hidden>
+<div class="panel overview">
+<div class="between"><h2 id="profile"></h2><button id="edit" class="plain">Edit papers</button></div>
+<div class="between"><p id="summary"></p><button id="refresh" class="primary">Check now</button></div>
+</div>
+<div id="status" role="status" class="tip"></div>
+<div id="cards" class="stack"></div>
+<details class="panel"><summary>Compare a PDF from your phone</summary><p class="fine">Choose a downloaded datesheet to compare it with your results. Your file stays in the browser.</p><input id="local" type="file" aria-label="Select a saved PDF" accept=".pdf,application/pdf"><div id="comparison" role="status"></div></details>
+<details class="panel"><summary>Check the official documents</summary><div id="sources" class="stack"></div></details>
+<p class="fine">This app checks for revisions when you open or refresh it. It cannot notify you while closed. Saved calendar files do not update automatically.</p>
+<button type="button" id="clear" class="plain danger">Clear my saved papers</button>
+</section>
+<footer>Independent student tool. Always confirm dates and eligibility on the <a href="https://misc.exam.du.ac.in/datesheetnd26/" target="_blank" rel="noreferrer">DU portal ↗</a>.</footer>
+</main>
+<template id="paper">
+<section class="panel stack">
+<div class="between"><h2></h2><button type="button" class="plain danger">Remove</button></div>
+<label>Paper code<input name="code" required inputmode="numeric" pattern="[0-9]{8,12}" title="Enter the 8 to 12 digits on your admit card" maxlength="12" placeholder="8–12 digits from your admit card"></label>
+<label>Paper name <small>optional</small><input name="name" maxlength="65" placeholder="e.g. Business Laws"></label>
+<label>Exam type<select name="status"><option value="regular">Current semester</option><option value="clash">Sem I repeat with Sem VII clash</option><option value="unknown">Other repeat or unsure</option></select></label>
+<div class="grid"><label>Original date<input name="date" type="date" min="2026-11-01" max="2027-02-28"></label><label>Time <small>optional</small><input name="time" type="time"></label></div>
+<p class="fine">Enter the original date to spot changes. Leave it blank if you only want to look up your paper.</p>
+</section>
+</template></body></html>

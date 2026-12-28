@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9faf5">
-<meta name="description" content="Check which Delhi University exam changes affect your papers. A free, independent Chrome extension for the December 2026 and January 2027 UG session.">
+<meta name="description" content="Check which Delhi University exam changes affect your papers. A free, independent web app and Chrome extension for the December 2026 and January 2027 UG session.">
 <title>DateSheet Guard — Delhi University exam alerts</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css">
@@ -13,7 +13,7 @@
 <body>
 <header>
   <a class="brand" href="./"><img src="mark.svg" width="37" height="37" alt="">DateSheet Guard</a>
-  <nav aria-label="Main"><a href="#install">Installation</a><a href="#faq">FAQ</a>
+  <nav aria-label="Main"><a class="sim" href="/similarity">Similarity check ↗</a><a href="#install">Installation</a>
     <a class="github" href="https://github.com/Rishikr22/datesheet-guard">GitHub <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
@@ -22,12 +22,12 @@
     <div class="copy">
       <div class="kicker"><i></i> Delhi University · UG 2026–27</div>
       <h1>Did <em>your</em> exam<br>date change?</h1>
-      <p>Get a heads-up when a DU notice affects your papers. Compare dates, spot clashes and check the official PDF, all from Chrome.</p>
+      <p>Get a heads-up when a DU notice affects your papers. Compare dates, spot clashes and check the official PDF, on your phone or computer.</p>
       <div class="buttons">
-        <a class="button" download href="datesheet-guard.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download extension</a>
-        <a class="install" href="#install">How to install <span aria-hidden="true">↓</span></a>
+        <a class="button mobile" href="/app">Open exam checker <span>→</span></a>\n        <a class="button desktop" download href="datesheet-guard.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download extension</a>
+        <a class="install" href="#install">Setup guide ↓</a>
       </div>
-      <small>Free ZIP · Desktop Chrome 120+ · No account needed</small>
+      <small>Free on iPhone, Android and desktop · No sign-in</small>
     </div>
     <div class="desk">
       <div class="sheet">
@@ -52,6 +52,13 @@
     </div>
   </section>
   <section id="install">
+    <div class="kicker">Set up on your phone</div>
+    <h2>Check your dates on the go</h2>
+    <div class="steps phone">
+      <div><span>01</span><h3>Open the checker</h3><p><a href="/app">Go to My exams</a> in your phone browser. No download is needed.</p></div>
+      <div><span>02</span><h3>Save your papers</h3><p>Choose your course and enter your paper codes and original dates. Confirm each change with the linked DU notice.</p></div>
+      <div><span>03</span><h3>Keep it handy</h3><p>On iPhone, use Safari’s Share menu and choose <b>Add to Home Screen</b>. On Android, use Chrome’s menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p></div>
+    </div>
     <div class="kicker">Set up on desktop</div>
     <h2>From download to first check</h2>
     <div class="steps">
@@ -65,9 +72,9 @@
     <div>
       <details open><summary>Which datesheets does it check?</summary><p>The <a href="https://misc.exam.du.ac.in/datesheetnd26/" rel="noreferrer">DU undergraduate portal</a> for December 2026 and January 2027. It checks your selected NEP programme, optional paper groups and revision notices on that index. It also checks a separate B.Com (Programme) SOL circular for that group.</p></details>
       <details><summary>Can I rely on an alert alone?</summary><p>Always verify dates, eligibility and exam centres with DU. Scanned pages, unlisted notices and unfamiliar layouts can be missed. Click through to the official source before exporting an exam start to your calendar. A clash warning flags identical start times or a missing time on the same day.</p></details>
-      <details><summary>What happens when Chrome is closed?</summary><p>Automatic checks are scheduled every six hours. A sleeping computer or closed browser can delay them. Use Check now for a fresh comparison. New extension releases must be installed manually.</p></details>
-      <details><summary>Where is my data stored?</summary><p>Your paper details, saved results and PDF comparisons stay on this device. The extension requests public documents from DU. It does not send your profile or local files to a server. Clear local data in the extension to remove your saved information.</p></details>
-      <details><summary>Can I use it on my phone?</summary><p>The interactive example works here on mobile. Install the ZIP on a computer with desktop Chrome. This independent project is distributed directly and has no Chrome Web Store listing.</p></details>
+      <details><summary>What happens when Chrome is closed?</summary><p>The phone app checks on opening or refresh and shows saved dates when offline. It cannot send alerts while closed. On desktop, automatic checks are scheduled every six hours. A sleeping computer or closed browser can delay them. Use Check now for a fresh comparison. New extension releases must be installed manually.</p></details>
+      <details><summary>Where is my data stored?</summary><p>Your paper details, saved results and PDF comparisons stay on this device. The phone app checks public documents by number through this site. The extension requests public documents from DU. It does not send your profile or local files to a server. Clear local data in the extension to remove your saved information.</p></details>
+      <details><summary>Can I use it on my phone?</summary><p>Yes. <a href="/app">Open the mobile checker</a> in Safari or Chrome. The ZIP is for desktop Chrome only. This independent project is distributed directly and has no Chrome Web Store listing.</p></details>
     </div>
   </section>
 </main>

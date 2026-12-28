@@ -1,12 +1,24 @@
 # DateSheet Guard
 
-A free, independent Chrome extension for Delhi University undergraduate students. Compare the exam dates you saved with DU's published timetables, see what changed, and open the corresponding PDF page.
+A free, independent mobile app and Chrome extension for Delhi University undergraduate students. Compare the exam dates you saved with DU's published timetables, see what changed, and open the corresponding PDF page.
 
 **Pilot session** — December 2026 and January 2027 · NEP-UGCF 2022 · Desktop Chrome 120 or later
 
 [Live demo and installation guide](https://datesheet-guard.vercel.app/) · [Download the extension ZIP](https://github.com/Rishikr22/datesheet-guard/raw/refs/heads/main/download/datesheet-guard.zip) · [DU datesheet portal](https://misc.exam.du.ac.in/datesheetnd26/) · [Report an issue](https://github.com/Rishikr22/datesheet-guard/issues)
 
-## Install
+## Phone and tablet
+
+Open [My exams](https://datesheet-guard.vercel.app/app) in a mobile browser. Choose the programme, semester and paper codes. Use Add to Home Screen for a standalone shortcut. The phone version checks for changes on opening or refresh. It cannot send notifications while closed. Personal details stay on this device. Public document IDs are checked through the site to avoid browser cross-origin restrictions.
+
+The offline timetable is a snapshot from 27 December 2026. The catalogue in mobile/catalog.json records the official PDF locations and file fingerprints. The compressed data file stores the extracted exam slots, with uncertain rows marked for review. The API checks the index and document fingerprints, with up to 30 minutes of shared caching. Changes to the index, unreadable revisions and network failures require manual review. Refer to DU before acting.
+
+## Source Review
+
+[Compare a paper](https://datesheet-guard.vercel.app/similarity) or [open an example PDF](https://datesheet-guard.vercel.app/sample-report.pdf). Upload or paste your own text and one or more sources. Files are read in the browser. An optional search sends only selected preview phrases directly to English Wikipedia and Europe PMC. The report counts matching consecutive words once across all sources. It supports quotation and reference filters, source highlighting, printing and PDF export.
+
+The comparison covers only the documents listed in the report. It cannot check private student repositories or the entire web. It provides an independent similarity report, not an official Turnitin result or a plagiarism verdict. See the vendor folder of the web build for PDF.js, JSZip and pdf-lib license files.
+
+## Install the desktop extension
 
 1. Download the **extension ZIP** above. Extract it into a folder you plan to keep.
 2. Open `chrome://extensions` in desktop Chrome. Turn on **Developer mode**.
@@ -44,12 +56,12 @@ Use Node.js 24 and npm.
     npm test
     npm run build
 
-Load the generated build/extension directory in Chrome. The dist directory contains the static download site and a freshly packaged extension. Vercel uses the root configuration and runs the tests before building. Copy the generated ZIP to download/datesheet-guard.zip when publishing a new version.
+Load the generated build/extension directory in Chrome. The dist directory contains the web apps and download site and a freshly packaged extension. Vercel uses the root configuration and runs the tests before building. Copy the generated ZIP to download/datesheet-guard.zip when publishing a new version.
 
 | Directory | Purpose |
 | --- | --- |
 | extension | Manifest V3, popup, background jobs, document reader and matching logic |
-| web | Download page, interactive example, installation and privacy information |
+| web | Web apps, public-source discovery, similarity scoring and PDF reports |\n| api | Fixed DU document verification endpoint |\n| mobile | Timetable data and official document catalogue |
 | scripts | Build and package the local PDF.js dependency |
 | tests | Matching, calendar and ambiguity regression tests |
 | download | Installable release |

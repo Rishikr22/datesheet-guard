@@ -1,0 +1,22 @@
+.bar,main{max-width:610px}
+main{padding-top:16px}
+#install{font-size:13px}
+#help{margin-top:5px;margin-bottom:18px}#help p+p{margin-top:10px}
+#message{margin:10px 0}
+#extras{padding:6px 0}
+#papers section{border-top:4px solid var(--brand)}
+#add,#cancel{padding-inline:5px}
+.big{min-height:52px;font-size:16px}
+#status{display:block}
+#cards article{display:grid;gap:10px}
+.exam-date{display:flex;gap:14px;align-items:center;margin:4px 0;flex-wrap:wrap}
+.calendar{width:58px;border-radius:12px;text-align:center;overflow:hidden;background:#eef2ff}
+.calendar b{display:block;font-size:25px;letter-spacing:-.9px}
+.calendar span{display:block;background:var(--brand);color:white;font:bold 12px/1.9 ui-monospace,monospace;text-transform:uppercase}
+.exam-date strong{font-size:21px;letter-spacing:-.5px}
+.link{display:block;font-size:14px;font-weight:600;padding:7px 0}
+#comparison p{margin-top:10px;font-size:14px}
+.overview{background:#1c329c;color:white;border:none}
+.overview .plain{color:white}.overview .primary{color:#16285d;background:var(--leaf);border:none}
+.overview p{font-size:14px}
+input[type=file]{font-size:14px}
