@@ -1,3 +1,4 @@
+import {studyPlan} from './planner.js'
 import {courses,extras,evaluate,calendar,prettyDate,prettyTime,slot,solHash,HUB} from './rules.js'
 const $=s=>document.querySelector(s)
 const put=(to,t,text,cls='')=>{const n=document.createElement(t);n.className=cls;n.textContent=text;to.append(n);return n}
@@ -47,6 +48,38 @@ function documents(){
    return [{...s,id,rows}]
  })
 }
+function showPlan(stale){
+ const box=$('#study-plan')
+ box.replaceChildren()
+ const {days,unknown}=studyPlan(report.results)
+ const top=put(box,'div','','between')
+ put(top,'h2','Study gaps')
+ put(top,'span',days.length+' exam day'+(days.length===1?'':'s'),'badge')
+ if(!days.length)put(box,'p','No matched dates today or later in this session.','fine')
+ else {
+   put(box,'p',(stale?'Provisional · ':'')+'Full days between matched exam dates, excluding today and exam days. Times in IST.','fine')
+   for(const [i,item] of days.entries()){
+     const {date,distance,gap,papers}=item
+     const row=put(box,'div','','gap-day')
+     const line=put(row,'div','','between')
+     put(line,'b',prettyDate(date))
+     const label=distance===0?'Today':distance===1?(i?'Back to back':'Tomorrow'):gap+' full day'+(gap===1?'':'s')+(i?' between':' before')
+     put(line,'span',label,gap?'gap-count':'gap-count soon')
+     for(const r of papers){
+       const jump=put(row,'button','','plan-jump')
+       jump.type='button'
+       put(jump,'span',(r.name||r.code)+(r.kind==='change'?' · Changed':''))
+       put(jump,'b',r.at?prettyTime(r.at).slice(3)+' ↓':'Check time ↓')
+       jump.onclick=()=>{
+         const card=$('#cards').children[report.results.indexOf(r)]
+         card.focus({preventScroll:true});card.scrollIntoView({block:'center'})
+       }
+     }
+     if(papers.length>1)put(row,'p','Multiple papers on this date. Check times and centres.','fine')
+   }
+ }
+ if(unknown)put(box,'p',unknown+' paper'+(unknown===1?' is':'s are')+' unconfirmed and excluded. Verify any gaps against the official notices.','warn')
+}
 function draw(){
  $('#setup').hidden=true;$('#result').hidden=false
  $('#profile').textContent=profile.course+' · Sem '+profile.sem
@@ -61,8 +94,13 @@ function draw(){
  $('#sources').replaceChildren()
  for(const s of report.sources)link($('#sources'),s.title,s.url)
  $('#cards').replaceChildren()
+ const planner=$('#study-plan')||put($('#result'),'section','','panel stack')
+ planner.id='study-plan'
+ if(planner.nextElementSibling!==$('#cards'))$('#cards').before(planner)
+ showPlan(stale||checking)
  for(const r of report.results){
    const card=put($('#cards'),'article','')
+   card.tabIndex=-1
    const head=put(card,'div','','between')
    put(head,'span',r.code,'label')
    put(head,'span',({change:'Date or time differs',found:'Paper found',missing:'Not confirmed',review:'Check manually'})[r.kind],'badge'+(r.kind==='found'?'':' attention'))

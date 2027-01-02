@@ -20,3 +20,13 @@ main{padding-top:16px}
 .overview .plain{color:white}.overview .primary{color:#16285d;background:var(--leaf);border:none}
 .overview p{font-size:14px}
 input[type=file]{font-size:14px}
+
+#study-plan{gap:10px}
+.gap-day{padding:13px 0 0;border-top:1px solid var(--line)}
+.gap-count{font-weight:650;font-size:12px;border-radius:7px;padding:5px 9px;background:#e0f7ee;color:#126148}
+.gap-count.soon{background:#fff0da;color:#8d4a10}
+button.plan-jump{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;text-align:left;gap:12px;color:var(--brand);font-size:14px;font-weight:550;padding:10px 0;min-height:44px;white-space:normal}
+.plan-jump span{min-width:0;overflow-wrap:anywhere}
+.plan-jump b{font-size:13px;white-space:nowrap}
+.plan-jump:hover span{text-decoration:underline}
+#cards article:focus{outline:3px solid var(--brand);outline-offset:2px}

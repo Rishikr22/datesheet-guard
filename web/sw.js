@@ -1,5 +1,5 @@
-const version='datesheet-mobile-2'
-const shell=['/app','/phone.js','/phone.css','/common.css','/app.webmanifest','/schedule.json','/rules.js','/scan.js','/mark.svg','/icon-180.png','/icon-192.png','/icon-512.png','/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs']
+const version='datesheet-mobile-3'
+const shell=['/app','/phone.js','/planner.js','/phone.css','/common.css','/app.webmanifest','/schedule.json','/rules.js','/scan.js','/mark.svg','/icon-180.png','/icon-192.png','/icon-512.png','/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('datesheet-mobile-')&&k!==version)await caches.delete(k)
